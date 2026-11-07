@@ -1,5 +1,5 @@
 
-/* Direction of neutrinos a re given in degrees*/
+/* Direction of neutrinos are given in degrees*/
 #define _USE_MATH_DEFINES
 #include <cmath>
 #include <iostream>
@@ -46,14 +46,14 @@ void RecordIntSimInputs(
     const fs::path& PATH_fluxtables,
     const fs::path& PATH_premtables,
     int flv_nu,
-    const std::string& geom_mllvp,
+    const std::string& geom_mulvz,
     double M_det, double T_det,
     double R_det, const double Location_det[3],
     int nbins_th, int nbins_phi, int nbins_enu,
     double enu_min, double enu_max,
     double th_min, double th_max,
     double phi_lowedge, double phi_upedge,
-    double h_mllvp, double R_mllvp, double rhopct_mllvp,
+    double h_mulvz, double R_mulvz, double rhopct_mulvz,
     fs::path& outputDir
 );
 
@@ -95,20 +95,20 @@ int main(int argc, char **argv)
     double Exposure_det = (M_det *T_det); //*MTonYear ; // detector exposure in [Mton*years] units.
 
 
-    // To construct the pertubed Earth model, which containts an m-LLVP volume representing a LLVP,
-    // we need to specify the m-LLVP parameters, including its height,
+    // To construct the pertubed Earth model, which containts an m-ULVZ volume representing a ULVZ,
+    // we need to specify the m-ULVZ parameters, including its height,
     // radius, density contrast, and shape. Additionally, we need to set up the simulation parameters,
     // such as the number of bins for zenith angle, azimuthal angle, and energy.
 
 
-    std::string geom_mllvp = "pancake";   // m-LLVP geometry: pancake (single shell) or cake (three-shell, narrowing toward top)
-    double h_mllvp = 1000;                  // m-LLVP height in km
-    double R_mllvp = R_CMB + h_mllvp;
+    std::string geom_mulvz = "pancake";   // m-ULVZ geometry: pancake (single shell) or cake (three-shell, narrowing toward top)
+    double h_mulvz = 75;                  // m-ULVZ height in km
+    double R_mulvz = R_CMB + h_mulvz;
 
-    double R_min = R_CMB - 2500;
-    double R_max = R_mllvp + 500;
+    double R_min = R_CMB - 500;
+    double R_max = R_mulvz + 500;
 
-    double rhopct_mllvp = 2.0;          // m-LLVP percentage density anomaly
+    double rhopct_mulvz = 12.0;          // m-ULVZ percentage density anomaly
 
 
     // Binning of the angular variables defining the neutrino direction
@@ -131,7 +131,7 @@ int main(int argc, char **argv)
     double phi_upedge = phi_max + dphi;  // Upper edge of the last azimuthal bin
 
 
-    // Binning fo the neutrino energy range in GeV
+    // Binning of the neutrino energy range in GeV
     double enu_min = 1.0;
     double enu_max = 10.0;
     int nbins_enu = 50;                      // number of neutrino energy bins
@@ -160,18 +160,18 @@ int main(int argc, char **argv)
     Nint_sim.SetDetExposure(M_det * T_det);
     Nint_sim.SetOutputDir(outputDir);
 
-    Nint_sim.MantleAnomaly = false; // Standard Earth model without m-LLVP
+    Nint_sim.MantleAnomaly = false; // Standard Earth model without m-ULVZ
 
     // Run simulation and generate events for Standard model
     Nint_sim.SetFlavor(flv_nu);
     std::vector<TH2D*> Nint_reference = Nint_sim.GetNint_ijk();
 
-    // Configure for Anomalous Earth Model (with LLVP)
+    // Configure for Anomalous Earth Model (with ULVZ)
     Nint_sim.MantleAnomaly = true;
-    Nint_sim.PileHeight = h_mllvp;
+    Nint_sim.PileHeight = h_mulvz;
     Nint_sim.aperture = 45;
-    Nint_sim.AnomalyShape = geom_mllvp;
-    Nint_sim.Pilerho_pct = rhopct_mllvp;
+    Nint_sim.AnomalyShape = geom_mulvz;
+    Nint_sim.Pilerho_pct = rhopct_mulvz;
 
     // Generate events for the perturbed Earth model
     Nint_sim.SetFlavor(flv_nu);
@@ -180,14 +180,14 @@ int main(int argc, char **argv)
     // Record simulation inputs to the already-created output directory
     RecordIntSimInputs(
         PATH_fluxtables, PATH_premtables,
-        flv_nu, geom_mllvp,
+        flv_nu, geom_mulvz,
         M_det, T_det,
         R_det, Location_det,
         nbins_th, nbins_phi, nbins_enu,
         enu_min, enu_max,
         th_min, th_max,
         phi_lowedge, phi_upedge,
-        h_mllvp, R_mllvp, rhopct_mllvp,
+        h_mulvz, R_mulvz, rhopct_mulvz,
         outputDir
     );
 
@@ -245,7 +245,7 @@ void RecordIntSimInputs(
     const fs::path& PATH_fluxtables,
     const fs::path& PATH_premtables,
     int flv_nu,
-    const std::string& geom_mllvp,
+    const std::string& geom_mulvz,
     double M_det,
     double T_det,
     double R_det,
@@ -259,9 +259,9 @@ void RecordIntSimInputs(
     double th_max,
     double phi_lowedge,
     double phi_upedge,
-    double h_mllvp,
-    double R_mllvp,
-    double rhopct_mllvp,
+    double h_mulvz,
+    double R_mulvz,
+    double rhopct_mulvz,
     fs::path& outputDir
 ) {
     std::string flvLabels[3] = {"nue", "numu", "nutau"};
@@ -318,11 +318,11 @@ void RecordIntSimInputs(
 
     inputFile << "Interacting flavor: " << flvLabel << '\n';
 
-    inputFile << "\n--- MLLVP Geometry ---\n";
-    inputFile << "Dimensions: geom_mllvp = " << geom_mllvp
-            << " | h_mllvp = " << h_mllvp
-            << " | R_mllvp = " << R_mllvp << '\n';
+    inputFile << "\n--- MULVZ Geometry ---\n";
+    inputFile << "Dimensions: geom_mulvz = " << geom_mulvz
+            << " | h_mulvz = " << h_mulvz
+            << " | R_mulvz = " << R_mulvz << '\n';
 
-    inputFile << "Density: rhopct_mllvp = " << rhopct_mllvp << '\n';
+    inputFile << "Density: rhopct_mulvz = " << rhopct_mulvz << '\n';
 
 }
