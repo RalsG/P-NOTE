@@ -1,7 +1,7 @@
-# make_notebook.py  -> writes /home/ydenizhernandez/P-NOTE/explore_Nint_nue.ipynb
+# make_notebook.py  -> writes /home/ralsg11/P-NOTE/explore_Nint_nue.ipynb
 import json, os
 
-NB_PATH = "/home/ydenizhernandez/P-NOTE/explore_Nint_nue.ipynb"
+NB_PATH = "/home/ralsg11/P-NOTE/explore_Nint_nue.ipynb"
 
 cells = []
 def md(s):   cells.append({"cell_type": "markdown", "metadata": {}, "source": s.strip("\n").splitlines(True)})
@@ -23,7 +23,7 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import TwoSlopeNorm, Normalize
 %matplotlib inline
 
-DATA_DIR = "/home/ydenizhernandez/P-NOTE/Nint_nue_2026-10-28_000305"
+DATA_DIR = "/home/ralsg11/P-NOTE/Nint_nue_2026-10-28_000305"
 PLOT_DIR = os.path.join(os.path.dirname(DATA_DIR), "plots_Nint_nue")
 COLS = ["cth", "Enu", "Nexp", "Nobs", "dNpct"]
 
