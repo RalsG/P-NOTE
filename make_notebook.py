@@ -1,7 +1,7 @@
 # make_notebook.py  -> writes /home/ralsg11/P-NOTE/explore_Nint_nue.ipynb
 import json, os
 
-NB_PATH = "/home/ralsg11/P-NOTE/explore_Nint_nue.ipynb"
+NB_PATH = "/home/ralsg11/P-NOTE/explore_Nint_nue_for_real.ipynb"
 
 cells = []
 def md(s):   cells.append({"cell_type": "markdown", "metadata": {}, "source": s.strip("\n").splitlines(True)})

@@ -102,10 +102,10 @@ int main(int argc, char **argv)
 
 
     std::string geom_mulvz = "pancake";   // m-ULVZ geometry: pancake (single shell) or cake (three-shell, narrowing toward top)
-    double h_mulvz = 75;                  // m-ULVZ height in km
+    double h_mulvz = 50;                  // m-ULVZ height in km
     double R_mulvz = R_CMB + h_mulvz;
 
-    double R_min = R_CMB - 500;
+    double R_min = R_CMB - 1000;
     double R_max = R_mulvz + 500;
 
     double rhopct_mulvz = 12.0;          // m-ULVZ percentage density anomaly
@@ -114,8 +114,8 @@ int main(int argc, char **argv)
     // Binning of the angular variables defining the neutrino direction
 
     // Zenith angle [degrees]
-    double th_min = 180 - TMath::ASin(R_max / R_det) * (180.0 / TMath::Pi());
-    double th_max = 180 - TMath::ASin(R_min / R_det) * (180.0 / TMath::Pi());
+    double th_min = 149.3; // 180 - TMath::ASin(R_max / R_det) * (180.0 / TMath::Pi());
+    double th_max = 153.8; // 180 - TMath::ASin(R_min / R_det) * (180.0 / TMath::Pi());
     // Cosine of zenith angle
     double costh_min = cos(th_max * TMath::Pi() / 180.0);
     double costh_max = cos(th_min * TMath::Pi() / 180.0);
@@ -123,8 +123,8 @@ int main(int argc, char **argv)
     int nbins_th = 50;                      // number of zenith bins [90, 180] degrees
 
     // Azimuthal angle [degrees]
-    double phi_min = 40;
-    double phi_max = 150;
+    double phi_min = 80;
+    double phi_max = 100;
     int nbins_phi = 50;                     // number of azimuth bins [0, 360] degrees
     double dphi = (phi_max - phi_min) / (2.0 * nbins_phi);
     double phi_lowedge = phi_min - dphi; // Lower edge of the first azimuthal bin
@@ -169,7 +169,7 @@ int main(int argc, char **argv)
     // Configure for Anomalous Earth Model (with ULVZ)
     Nint_sim.MantleAnomaly = true;
     Nint_sim.PileHeight = h_mulvz;
-    Nint_sim.aperture = 45;
+    Nint_sim.aperture = 6;
     Nint_sim.AnomalyShape = geom_mulvz;
     Nint_sim.Pilerho_pct = rhopct_mulvz;
 

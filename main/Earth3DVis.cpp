@@ -71,7 +71,7 @@ int main(int argc, char **argv)
 
   if (th < 90.2 && th > 89.8)
   {
-    
+
 
     for (int i = 0; i < paths.size() ; ++i)
     {
@@ -80,7 +80,7 @@ int main(int argc, char **argv)
     std::cout << i << " " << sumL << " " << paths[i].length   << " " <<  paths[i].density  << " " << paths[i].zoa << std::endl;
 
     }
-   
+
    std::cout << "It work" << std::endl;
 
   }
@@ -145,8 +145,8 @@ int main(int argc, char **argv)
   Earth3DModel test;
   test.ModelVisibility = true;
 
-  test.PileThickness = 1000;
-  test.aWidth = 45;
+  test.PileThickness = 50;
+  test.aWidth = 6;
   test.SetModel(path2prem);
 
   test.SetDirection(cth, phi);
@@ -180,9 +180,7 @@ int main(int argc, char **argv)
 
   test.AddUpdatesList(Updates_);
 
-  
 
-  
   std::vector<std::vector<double>> EarthPath = test.Create3DPath( );
 
 
@@ -198,13 +196,13 @@ int main(int argc, char **argv)
   TGraph * apcModel = new TGraph(paths.size());
 
 
- 
-  std::ofstream ModelPath("ModelPath.csv"); 
+
+  std::ofstream ModelPath("ModelPath.csv");
 
   for (int i = 0; i < EarthPath.size() ; ++i)
   {
 
-    sumL += EarthPath[i][0]; 
+    sumL += EarthPath[i][0];
     std::cout<< i << "  me " << sumL<< " " << std::setprecision(10) <<EarthPath[i][0] << " " <<EarthPath[i][1]  << " " <<EarthPath[i][2]<< std::endl;
 
     ModelPath << sumL << " " << EarthPath[i][0] << " " << EarthPath[i][1]<< std::endl;
