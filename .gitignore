@@ -7,6 +7,9 @@ obj/
 # Generated output data
 *.csv
 
+# plots/figures
+*.png
+
 # NuFlux — exclude everything except the two active subdirectory .d files
 NuFlux/*.root
 NuFlux/*.sal
